@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products | Sorbello Home Living</title>
+
+    <style>
+
+        /* GENERAL SETTINGS */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #F5F0E8;
+            color: #3B2B24;
+        }
+
+        /* HEADER */
+
+        header {
+            background-color: #3B2B24;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #D8C8B4;
+        }
+
+        nav a.active {
+            color: #D8C8B4;
+            border-bottom: 2px solid #B79A6A;
+            padding-bottom: 6px;
+        }
+
+        /* PAGE BANNER */
+
+        .banner {
+            background-color: #D8C8B4;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .banner h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            margin: 0 0 15px;
+            color: #3B2B24;
+        }
+
+        .banner p {
+            font-size: 15px;
+            color: #5C483D;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            text-align: center;
+            padding: 45px 20px 25px;
+        }
+
+        .intro h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            color: #74645B;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        /* CATEGORY SECTION */
+
+        .categories {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .categories button {
+            background-color: #D8C8B4;
+            color: #3B2B24;
+            border: none;
+            padding: 11px 22px;
+            margin: 6px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .categories button:hover,
+        .categories button.selected {
+            background-color: #3B2B24;
+            color: white;
+        }
+
+        /* PRODUCT SECTION */
+
+        .products {
+            padding: 35px 8% 70px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            margin: 0 0 10px;
+        }
+
+        .category-name {
+            color: #B79A6A;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .product-info p {
+            color: #74645B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .details {
+            font-size: 13px;
+            color: #5C483D;
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        .enquire-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background-color: #3B2B24;
+            color: white;
+            padding: 11px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .enquire-btn:hover {
+            background-color: #B79A6A;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #3B2B24;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #D8C8B4;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media screen and (max-width: 900px) {
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media screen and (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .banner h1 {
+                font-size: 32px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products {
+                padding: 25px 6%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            SORBELLO HOME LIVING
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="products.html" class="active">Products</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+    </header>
+
+
+    <!-- PAGE BANNER -->
+
+    <section class="banner">
+
+        <h1>Our Products</h1>
+
+        <p>
+            Discover beautiful furniture to transform
+            your house into a comfortable home.
+        </p>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <h2>Explore Our Collection</h2>
+
+        <p>
+            At Sorbello Home Living, we believe that
+            furniture brings comfort, functionality and
+            beauty into every living space. Explore our
+            furniture collection and discover designs
+            that complement your home.
+        </p>
+
+    </section>
+
+
+    <!-- PRODUCT CATEGORIES -->
+
+    <section class="categories">
+
+        <button class="selected" onclick="filterProducts('all', this)">
+            All Products
+        </button>
+
+        <button onclick="filterProducts('living', this)">
+            Living Room
+        </button>
+
+        <button onclick="filterProducts('bedroom', this)">
+            Bedroom
+        </button>
+
+        <button onclick="filterProducts('dining', this)">
+            Dining Room
+        </button>
+
+    </section>
+
+
+    <!-- PRODUCT CATALOGUE -->
+
+    <section class="products">
+
+        <div class="product-grid">
+
+            <!-- PRODUCT 1 -->
+
+            <div class="product-card" data-category="living">
+
+                <img src="https://i.pinimg.com/originals/31/93/d2/3193d2c531f16c490972b553319c3531.png"
+                alt="Modern Living Room Sofa">
+
+                <div class="product-info">
+
+                    <span class="category-name">Living Room</span>
+
+                    <h3>Modern Sofa</h3>
+
+                    <p>
+                        A comfortable and stylish sofa
+                        designed to create a relaxing
+                        atmosphere in your living room.
+                    </p>
+
+                    <div class="details">
+                        <b>Material:</b> Update with confirmed details<br>
+                        <b>Colour:</b> Available options
+                    </div>
+
+                    <a href="contact.html" class="enquire-btn">
+                        More Details
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+
+            <div class="product-card" data-category="dining">
+
+                <img src="https://i5.walmartimages.com/seo/COLAMY-5-Piece-Dining-Table-Set-4-63-Modern-Rectangular-Dining-Table-4-Solid-Red-Oak-Upholstered-Chairs-Mid-Century-Kitchen-Dining-Furniture-Set-Waln_9f0c372d-0c68-4f21-8876-664e8ad3a0d6.dd23d40026514559316ef29d32b78782.jpeg"
+                alt="Modern Dining Table">
+
+                <div class="product-info">
+
+                    <span class="category-name">Dining Room</span>
+
+                    <h3>Dining Table Set</h3>
+
+                    <p>
+                        A beautiful dining table set
+                        that provides a welcoming space
+                        for family meals and gatherings.
+                    </p>
+
+                    <div class="details">
+                        <b>Material:</b> Update with confirmed details<br>
+                        <b>Design:</b> Modern style
+                    </div>
+
+                    <a href="contact.html" class="enquire-btn">
+                        More Details
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+
+            <div class="product-card" data-category="bedroom">
+
+                <img src="https://i5.walmartimages.com/seo/Modern-Upholstered-Cloud-Platform-Bed-Frame-Floating-Design-Noise-Free-Metal-Slats-No-Box-Spring-Needed-Low-Profile-light-cream-shade-King_dd22cebc-c56a-4b64-9b99-b1bd3746ef69.083f32dacfd39a38c9d091ebb44e8eff.jpeg"
+                alt="Modern Bedroom Bed">
+
+                <div class="product-info">
+
+                    <span class="category-name">Bedroom</span>
+
+                    <h3>Modern Bed Frame</h3>
+
+                    <p>
+                        A contemporary bed frame
+                        designed to complement your
+                        bedroom and provide comfort.
+                    </p>
+
+                    <div class="details">
+                        <b>Material:</b> Update with confirmed details<br>
+                        <b>Size:</b> Available options
+                    </div>
+
+                    <a href="contact.html" class="enquire-btn">
+                        More Details
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+
+            <div class="product-card" data-category="living">
+
+                <img src="https://viratraartdecor.com/wp-content/uploads/2025/10/AbelsMid-CenturyModernWoodLeafShapedCoffeeTableWith2Drawer.webp"
+                alt="Modern Living Room Coffee Table">
+
+                <div class="product-info">
+
+                    <span class="category-name">Living Room</span>
+
+                    <h3>Coffee Table</h3>
+
+                    <p>
+                        A functional and elegant coffee
+                        table that adds a finishing touch
+                        to your living room.
+                    </p>
+
+                    <div class="details">
+                        <b>Material:</b> Update with confirmed details<br>
+                        <b>Design:</b> Contemporary
+                    </div>
+
+                    <a href="contact.html" class="enquire-btn">
+                        More Details
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 5 -->
+
+            <div class="product-card" data-category="dining">
+
+                <img src="https://images.thdstatic.com/productImages/3cb79a2c-148a-44f1-8e67-f230594b6bb8/svn/walnut-magic-home-dining-chairs-mh-dc1n-6-64_1000.jpg"
+                alt="Modern Dining Chair">
+
+                <div class="product-info">
+
+                    <span class="category-name">Dining Room</span>
+
+                    <h3>Dining Chair</h3>
+
+                    <p>
+                        A simple yet attractive dining
+                        chair designed to complement
+                        different dining spaces.
+                    </p>
+
+                    <div class="details">
+                        <b>Material:</b> Update with confirmed details<br>
+                        <b>Colour:</b> Available options
+                    </div>
+
+                    <a href="contact.html" class="enquire-btn">
+                        More Details
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 6 -->
+
+            <div class="product-card" data-category="bedroom">
+
+                <img src="https://tse2.mm.bing.net/th/id/OIP.h3B9dJspv6L1JnSSxl7tKQHaHa?r=0&w=3840&h=3840&rs=1&pid=ImgDetMain&o=7&rm=3"
+                alt="Modern Bedroom Wardrobe">
+
+                <div class="product-info">
+
+                    <span class="category-name">Bedroom</span>
+
+                    <h3>Modern Wardrobe</h3>
+
+                    <p>
+                        A practical storage solution
+                        that helps keep your bedroom
+                        neat and organized.
+                    </p>
+
+                    <div class="details">
+                        <b>Material:</b> Update with confirmed details<br>
+                        <b>Design:</b> Modern style
+                    </div>
+
+                    <a href="contact.html" class="enquire-btn">
+                        More Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>Sorbello Home Living</h3>
+
+        <p>
+            Furniture and Home Living
+            <br>
+            Kota Bharu, Kelantan
+        </p>
+
+        <p>
+            © 2026 Sorbello Home Living.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT FOR CATEGORY FILTER -->
+
+    <script>
+
+        function filterProducts(category, button) {
+
+            let products = document.querySelectorAll(".product-card");
+
+            let buttons = document.querySelectorAll(".categories button");
+
+            buttons.forEach(function(btn) {
+                btn.classList.remove("selected");
+            });
+
+            button.classList.add("selected");
+
+            products.forEach(function(product) {
+
+                if (category === "all" ||
+                    product.dataset.category === category) {
+
+                    product.style.display = "block";
+
+                } else {
+
+                    product.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sorbello Home Living</title>
+
+    <style>
+
+        /* GENERAL STYLE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F5F0E8;
+            font-family: Arial, sans-serif;
+            color: #3B2B24;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #3B2B24;
+            color: white;
+            width: 85%;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+            color: #FFFFFF;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            margin: 0 12px;
+        }
+
+        nav a:hover {
+            color: #B79A6A;
+        }
+
+        /* HERO BANNER */
+        .hero {
+            background-color: #D8C8B4;
+            width: 85%;
+            margin: 20px auto;
+            border-radius: 18px;
+            overflow: hidden;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #3B2B24;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .button:hover {
+            background-color: #B79A6A;
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            background-color: #FFFFFF;
+            width: 85%;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .about p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #6B5A50;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* FEATURED PRODUCTS */
+        .featured {
+            width: 85%;
+            margin: 35px auto;
+            text-align: center;
+        }
+
+        .featured h2 {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background-color: #FFFFFF;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .product img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product h3 {
+            font-family: Georgia, serif;
+            font-size: 18px;
+            margin-top: 12px;
+        }
+
+        /* PROMOTIONS */
+        .promotion {
+            background-color: #D8C8B4;
+            width: 85%;
+            margin: 30px auto;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 18px;
+        }
+
+        .promotion h2 {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .promotion p {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #3B2B24;
+            color: white;
+            width: 85%;
+            margin: 30px auto 20px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: Georgia, serif;
+            color: #D8C8B4;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #FFFFFF;
+        }
+
+        .social-media {
+            margin-top: 15px;
+        }
+
+        .social-media a {
+            color: #D8C8B4;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        .social-media a:hover {
+            color: #B79A6A;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #78675C;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media screen and (max-width: 768px) {
+
+            header, .hero, .about, .featured,
+            .promotion, footer {
+                width: 94%;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero img {
+                height: 220px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header>
+
+        <div class="logo">
+            SORBELLO HOME LIVING
+        </div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            |
+            <a href="about.html">ABOUT US</a>
+            |
+            <a href="products.html">PRODUCTS</a>
+            |
+            <a href="contact.html">CONTACT</a>
+        </nav>
+
+    </header>
+
+
+    <!-- WELCOME BANNER -->
+    <section class="hero">
+
+        <h1>Welcome to Sorbello Home Living</h1>
+
+        <p>Furniture and Home Living</p>
+
+        <a href="products.html" class="button">
+            Explore Our Products
+        </a>
+
+        <img
+        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
+        alt="Beautiful Furniture and Interior">
+
+    </section>
+
+
+    <!-- ABOUT SORBELLO HOME LIVING -->
+    <section class="about">
+
+        <h2>About Sorbello Home Living</h2>
+
+        <p>
+            Sorbello Home Living is a furniture and home living
+            retailer located in Kota Bharu, Kelantan.
+            The business offers furniture and home-related
+            products for customers who wish to furnish,
+            decorate and improve their living spaces.
+
+            Discover our business and explore our furniture
+            collections through our website.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="featured">
+
+        <h2>Featured Products</h2>
+
+        <div class="product-container">
+
+            <!-- PRODUCT 1 -->
+            <div class="product">
+
+                <img
+                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc"
+                alt="Living Room Sofa">
+
+                <h3>Living Room Furniture</h3>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+            <div class="product">
+
+                <img
+                src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85"
+                alt="Bedroom Furniture">
+
+                <h3>Bedroom Furniture</h3>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+            <div class="product">
+
+                <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
+                alt="Dining Room Furniture">
+
+                <h3>Dining Room Furniture</h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROMOTIONS AND ANNOUNCEMENTS -->
+    <section class="promotion">
+
+        <h2>Promotions / Announcements</h2>
+
+        <p>
+            Stay connected with Sorbello Home Living
+            for the latest furniture collections,
+            product updates and company announcements.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>Sorbello Home Living</h2>
+
+        <p>
+            Contact Details | Social Media | Address
+        </p>
+
+        <p>
+            Lot 2899, Kampung Padang Enggang,<br>
+            Jalan Pasir Hor,<br>
+            15100 Kota Bharu, Kelantan.
+        </p>
+
+        <div class="social-media">
+
+            <a href="https://www.facebook.com/sorbello.home.living.2025/"
+            target="_blank">Facebook</a>
+
+            <a href="https://www.instagram.com/sorbellohomeliving/"
+            target="_blank">Instagram</a>
+
+            <a href="https://www.tiktok.com/@sorbellohomeliving"
+            target="_blank">TikTok</a>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>
+                © 2026 Sorbello Home Living.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
